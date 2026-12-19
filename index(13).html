@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mississauga Tamil Hub — Pongal Get-Together 2027</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroon: {
+              DEFAULT: '#6B0F1A',
+              dark: '#4A0A12',
+              light: '#8E1B2A',
+            },
+            turmeric: {
+              DEFAULT: '#F5B82E',
+              light: '#FDE68A',
+              dark: '#C98A09',
+            },
+            cream: {
+              DEFAULT: '#FFFBF2',
+              warm: '#FEF6E4',
+            },
+            sugarcane: '#1E6B45',
+            royal: {
+              purple: '#4C1D95',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Smooth scrolling and base aesthetic */
+    html {
+      scroll-behavior: smooth;
+      background-color: #FFFBF2;
+      color: #292524;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: #FFFBF2;
+      background-image: radial-gradient(rgba(245, 184, 46, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px;
+      overflow-x: hidden;
+    }
+
+    /* Route transition animation */
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .route-enter {
+      animation: fadeSlideIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Horizontal continuous ribbon marquee (Welcome page) */
+    @keyframes ribbonMarquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ribbon-track {
+      display: flex;
+      width: max-content;
+      animation: ribbonMarquee 26s linear infinite;
+    }
+
+    .ribbon-container:hover .ribbon-track {
+      animation-play-state: paused;
+    }
+
+    /* Horizontal mobile vendor strip */
+    @keyframes mobileVendorScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .mobile-vendor-track {
+      display: flex;
+      width: max-content;
+      animation: mobileVendorScroll 22s linear infinite;
+    }
+
+    .mobile-vendor-viewport:hover .mobile-vendor-track {
+      animation-play-state: paused;
+    }
+
+    /* Vertical auto-scrolling marquees (Right Sidebar) */
+    @keyframes verticalMarquee {
+      0% { transform: translateY(0%); }
+      100% { transform: translateY(-50%); }
+    }
+
+    .marquee-vertical {
+      display: flex;
+      flex-direction: column;
+      animation: verticalMarquee 24s linear infinite;
+    }
+
+    .marquee-vertical-slow {
+      display: flex;
+      flex-direction: column;
+      animation: verticalMarquee 30s linear infinite;
+    }
+
+    .marquee-viewport:hover .marquee-vertical,
+    .marquee-viewport:hover .marquee-vertical-slow,
+    .marquee-viewport.is-paused .marquee-vertical,
+    .marquee-viewport.is-paused .marquee-vertical-slow {
+      animation-play-state: paused;
+    }
+
+    /* Decorative subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FEF6E4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D9B382;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #6B0F1A;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- =========================================================
+       STICKY HEADER & NAVIGATION
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#pongal-2027" data-route-link="pongal-2027" class="flex items-center gap-3 shrink-0 group">
+        <img
+          src="./logo.jpeg"
+          alt="Mississauga Tamil Hub"
+          onerror="this.onerror=null; this.src='https://placehold.co/96x96/0F1E2E/F5B82E?text=MTH';"
+          class="w-11 h-11 rounded-full object-cover border border-amber-400/50 shadow-sm shrink-0"
+        />
+        <div class="leading-tight">
+          <div class="font-serif font-extrabold text-maroon text-sm sm:text-base tracking-tight">
+            Mississauga Tamil Hub
+          </div>
+          <div class="text-[11px] font-semibold text-stone-600 flex items-center gap-1.5">
+            <span>மிசிசாகா தமிழ் மையம்</span>
+            <span class="hidden sm:inline text-turmeric-dark">•</span>
+            <span class="hidden sm:inline italic text-maroon/80">Celebrate. Connect. Collaborate.</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-1.5">
+        <a href="#pongal-2027" data-nav="pongal-2027" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200">Welcome</a>
+        <a href="#highlights" data-nav="highlights" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200">Highlights</a>
+        <a href="#heritage" data-nav="heritage" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200">Heritage</a>
+        <a href="#sponsors" data-nav="sponsors" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200">Sponsors</a>
+        <a href="#participate" data-nav="participate" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-semibold transition-all duration-200">Participate</a>
+      </nav>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobile-menu-btn" type="button" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl border border-amber-200 bg-white text-maroon hover:bg-amber-50 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-amber-200/80 bg-cream px-4 py-3 space-y-1.5 shadow-lg">
+      <a href="#pongal-2027" data-nav="pongal-2027" class="mobile-nav-pill block px-4 py-2 rounded-xl text-sm font-semibold transition">Welcome</a>
+      <a href="#highlights" data-nav="highlights" class="mobile-nav-pill block px-4 py-2 rounded-xl text-sm font-semibold transition">Highlights</a>
+      <a href="#heritage" data-nav="heritage" class="mobile-nav-pill block px-4 py-2 rounded-xl text-sm font-semibold transition">Heritage</a>
+      <a href="#sponsors" data-nav="sponsors" class="mobile-nav-pill block px-4 py-2 rounded-xl text-sm font-semibold transition">Sponsors</a>
+      <a href="#participate" data-nav="participate" class="mobile-nav-pill block px-4 py-2 rounded-xl text-sm font-semibold transition">Participate</a>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MOBILE HORIZONTAL VENDOR STRIP (< lg)
+  ========================================================== -->
+  <div id="mobile-vendor-strip" class="lg:hidden bg-white border-b border-amber-200 py-2.5 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 flex items-center gap-3">
+      <span class="shrink-0 px-2.5 py-1 rounded-full bg-maroon text-turmeric text-[10px] font-extrabold uppercase tracking-wider">
+        Vendor's Corner
+      </span>
+      <div class="mobile-vendor-viewport overflow-hidden flex-1">
+        <div id="mobile-vendor-track" class="mobile-vendor-track gap-3 items-center">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN TWO-COLUMN LAYOUT WRAPPER
+  ========================================================== -->
+  <div class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+    <div id="layout-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- =====================================================
+           LEFT COLUMN: ACTIVE SUBPAGE CONTENT
+      ====================================================== -->
+      <main id="main-content" class="lg:col-span-8 xl:col-span-8 space-y-6">
+
+        <!-- ================================================
+             SUBPAGE 1: #pongal-2027 (Welcome)
+        ================================================= -->
+        <section id="page-pongal-2027" class="subpage space-y-6">
+          <!-- Hero Invitation Card -->
+          <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-maroon via-maroon-dark to-royal-purple text-white p-6 sm:p-10 shadow-xl border border-turmeric/30">
+            <!-- Subtle decorative glows -->
+            <div class="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-turmeric/15 blur-3xl"></div>
+            <div class="pointer-events-none absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-amber-500/15 blur-3xl"></div>
+
+            <div class="relative z-10 space-y-5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-turmeric/20 border border-turmeric/40 text-turmeric text-xs font-bold tracking-wide uppercase">
+                  🌾 Thai Pongal Celebration 2027
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-amber-100 text-xs font-semibold">
+                  Celebrate. Connect. Collaborate.
+                </span>
+              </div>
+
+              <div>
+                <h1 class="font-serif text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight text-white">
+                  Mississauga Tamil Hub<br />
+                  <span class="text-turmeric">Pongal Get-Together 2027</span>
+                </h1>
+                <p class="mt-3 text-amber-100/90 text-sm sm:text-base max-w-2xl leading-relaxed">
+                  Join families, kids, youth, and local Tamil entrepreneurs across Mississauga for a joyous evening of cultural music, dance, traditional games, festive bazaar shopping, and warm community dinner.
+                </p>
+              </div>
+
+              <!-- Date / Time / Venue Chips -->
+              <div class="flex flex-wrap gap-3 text-xs sm:text-sm font-semibold">
+                <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                  <span>📅</span>
+                  <span>Saturday, January 9, 2027</span>
+                </div>
+                <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                  <span>🕒</span>
+                  <span>3:00 PM – 10:00 PM</span>
+                </div>
+                <div class="flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/10 border border-white/15 backdrop-blur-sm">
+                  <span>📍</span>
+                  <span>Tomken Twin Arena, Mississauga, ON</span>
+                </div>
+              </div>
+
+              <!-- Live Countdown Timer -->
+              <div class="pt-2">
+                <div class="text-[11px] font-bold uppercase tracking-widest text-turmeric/90 mb-2">Countdown to Celebration</div>
+                <div class="grid grid-cols-4 gap-2 sm:gap-3 max-w-md">
+                  <div class="rounded-2xl bg-black/25 border border-turmeric/30 p-3 text-center">
+                    <div id="cd-days" class="font-serif text-2xl sm:text-3xl font-extrabold text-turmeric">--</div>
+                    <div class="text-[10px] uppercase tracking-wider text-amber-100/80 font-semibold">Days</div>
+                  </div>
+                  <div class="rounded-2xl bg-black/25 border border-turmeric/30 p-3 text-center">
+                    <div id="cd-hours" class="font-serif text-2xl sm:text-3xl font-extrabold text-turmeric">--</div>
+                    <div class="text-[10px] uppercase tracking-wider text-amber-100/80 font-semibold">Hours</div>
+                  </div>
+                  <div class="rounded-2xl bg-black/25 border border-turmeric/30 p-3 text-center">
+                    <div id="cd-mins" class="font-serif text-2xl sm:text-3xl font-extrabold text-turmeric">--</div>
+                    <div class="text-[10px] uppercase tracking-wider text-amber-100/80 font-semibold">Mins</div>
+                  </div>
+                  <div class="rounded-2xl bg-black/25 border border-turmeric/30 p-3 text-center">
+                    <div id="cd-secs" class="font-serif text-2xl sm:text-3xl font-extrabold text-turmeric">--</div>
+                    <div class="text-[10px] uppercase tracking-wider text-amber-100/80 font-semibold">Secs</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Primary CTAs -->
+              <div class="flex flex-wrap items-center gap-3 pt-2">
+                <a href="#participate" data-route-link="participate" class="px-6 py-3 rounded-full bg-turmeric hover:bg-amber-300 text-maroon-dark font-extrabold text-sm shadow-lg transition transform hover:-translate-y-0.5">
+                  Register Now →
+                </a>
+                <a href="#highlights" data-route-link="highlights" class="px-6 py-3 rounded-full bg-white/15 hover:bg-white/25 border border-white/30 text-white font-bold text-sm transition">
+                  Explore Highlights
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Continuous Horizontal Scrolling Ribbon (NO badge, NO Google Form text) -->
+          <div class="ribbon-container rounded-2xl bg-gradient-to-r from-amber-100 via-rose-50 to-amber-100 border border-turmeric/70 py-3 px-2 overflow-hidden shadow-sm">
+            <div class="ribbon-track items-center text-maroon font-bold text-sm whitespace-nowrap">
+              <span class="px-6">Free family parking &nbsp;·&nbsp; Festive Bazaar &nbsp;·&nbsp; Stage rehearsals for kids &amp; youth &nbsp;·&nbsp; 50+ Families Under One Roof!</span>
+              <span class="px-6">Free family parking &nbsp;·&nbsp; Festive Bazaar &nbsp;·&nbsp; Stage rehearsals for kids &amp; youth &nbsp;·&nbsp; 50+ Families Under One Roof!</span>
+              <span class="px-6">Free family parking &nbsp;·&nbsp; Festive Bazaar &nbsp;·&nbsp; Stage rehearsals for kids &amp; youth &nbsp;·&nbsp; 50+ Families Under One Roof!</span>
+              <span class="px-6">Free family parking &nbsp;·&nbsp; Festive Bazaar &nbsp;·&nbsp; Stage rehearsals for kids &amp; youth &nbsp;·&nbsp; 50+ Families Under One Roof!</span>
+            </div>
+          </div>
+
+          <!-- 3 Pillar Cards: Celebrate, Connect, Collaborate -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-white border border-amber-200 p-5 shadow-sm hover:shadow-md transition">
+              <div class="w-11 h-11 rounded-xl bg-amber-100 text-maroon flex items-center justify-center text-2xl mb-3">
+                🎭
+              </div>
+              <h2 class="font-serif text-xl font-bold text-maroon">Celebrate</h2>
+              <p class="mt-1.5 text-sm text-stone-600 leading-relaxed">
+                Honor Tamil harvest traditions through vibrant stage dances, kids' singing showcases, Pongal pot ceremonies, and joyful games.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white border border-emerald-200 p-5 shadow-sm hover:shadow-md transition">
+              <div class="w-11 h-11 rounded-xl bg-emerald-100 text-sugarcane flex items-center justify-center text-2xl mb-3">
+                👨‍👩‍👧‍👦
+              </div>
+              <h2 class="font-serif text-xl font-bold text-sugarcane">Connect</h2>
+              <p class="mt-1.5 text-sm text-stone-600 leading-relaxed">
+                Bring together 50+ families across Mississauga to share laughter, build lifelong friendships, and pass our language to the next generation.
+              </p>
+            </div>
+            <div class="rounded-2xl bg-white border border-purple-200 p-5 shadow-sm hover:shadow-md transition">
+              <div class="w-11 h-11 rounded-xl bg-purple-100 text-royal-purple flex items-center justify-center text-2xl mb-3">
+                🤝
+              </div>
+              <h2 class="font-serif text-xl font-bold text-royal-purple">Collaborate</h2>
+              <p class="mt-1.5 text-sm text-stone-600 leading-relaxed">
+                Empower Tamil entrepreneurs, artisans, and community sponsors through our Festive Bazaar and founder networking circles.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SUBPAGE 2: #highlights
+        ================================================= -->
+        <section id="page-highlights" class="subpage hidden space-y-6">
+          <div class="rounded-3xl bg-gradient-to-r from-maroon to-royal-purple text-white p-6 sm:p-8 shadow-lg">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-turmeric">Event Lineup</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-extrabold mt-1">Celebration Highlights</h1>
+            <p class="text-amber-100/90 text-sm sm:text-base mt-2 max-w-2xl">
+              Seven unforgettable hours packed with cultural performances, kids' showcases, traditional games, bazaar shopping, and exciting prizes.
+            </p>
+          </div>
+
+          <!-- Balanced 3x2 Grid of 6 Colorful Event Highlight Cards -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Card 1 -->
+            <div class="rounded-2xl bg-gradient-to-br from-rose-700 to-maroon text-white p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-2xl">💃</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-turmeric text-stone-950 text-[10px] font-extrabold uppercase">Stage</span>
+                </div>
+                <h2 class="font-serif text-lg font-bold text-turmeric">Cultural Dances &amp; Music</h2>
+                <p class="text-xs text-rose-100 mt-1.5 leading-relaxed">
+                  Classical Bharatanatyam, energetic folk beats, and coordinated group dances celebrating Tamil artistry.
+                </p>
+              </div>
+              <a href="#participate" data-route-link="participate" data-form-tab="performance" class="mt-4 inline-flex items-center text-xs font-bold text-turmeric hover:underline">
+                Join Performance →
+              </a>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="rounded-2xl bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-2xl">🎤</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/25 text-white text-[10px] font-extrabold uppercase">Kids &amp; Youth</span>
+                </div>
+                <h2 class="font-serif text-lg font-bold text-white">Kids' Singing Showcase</h2>
+                <p class="text-xs text-amber-50 mt-1.5 leading-relaxed">
+                  Young stars take the spotlight with Tamil melodies, folk songs, and guided stage rehearsals.
+                </p>
+              </div>
+              <a href="#participate" data-route-link="participate" data-form-tab="performance" class="mt-4 inline-flex items-center text-xs font-bold text-amber-100 hover:underline">
+                Register Child →
+              </a>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="rounded-2xl bg-gradient-to-br from-emerald-700 to-teal-800 text-white p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-2xl">🏺</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-turmeric text-stone-950 text-[10px] font-extrabold uppercase">Tradition</span>
+                </div>
+                <h2 class="font-serif text-lg font-bold text-turmeric">Pongal Pot Ceremony</h2>
+                <p class="text-xs text-emerald-100 mt-1.5 leading-relaxed">
+                  Gather around as we joyfully chant "Pongalo Pongal!" celebrating gratitude, harvest, and new beginnings.
+                </p>
+              </div>
+              <a href="#heritage" data-route-link="heritage" class="mt-4 inline-flex items-center text-xs font-bold text-emerald-200 hover:underline">
+                Explore Heritage →
+              </a>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="rounded-2xl bg-gradient-to-br from-sky-700 to-indigo-800 text-white p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-2xl">🎲</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-extrabold uppercase">All Ages</span>
+                </div>
+                <h2 class="font-serif text-lg font-bold text-amber-200">Traditional Family Games</h2>
+                <p class="text-xs text-sky-100 mt-1.5 leading-relaxed">
+                  Fun-filled competitions, trivia, and playful challenges designed to get kids and parents cheering together.
+                </p>
+              </div>
+              <a href="#participate" data-route-link="participate" data-form-tab="rsvp" class="mt-4 inline-flex items-center text-xs font-bold text-amber-200 hover:underline">
+                RSVP Your Family →
+              </a>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="rounded-2xl bg-gradient-to-br from-maroon to-red-900 text-white p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-2xl">🛍️</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-turmeric text-stone-950 text-[10px] font-extrabold uppercase">Vendors</span>
+                </div>
+                <h2 class="font-serif text-lg font-bold text-turmeric">Festive Bazaar &amp; Entrepreneurship Connect</h2>
+                <p class="text-xs text-rose-100 mt-1.5 leading-relaxed">
+                  Shop JOOLZ CO., Mythra Fashions, local artisans, and founder circles across the GTA.
+                </p>
+              </div>
+              <a href="#sponsors" data-route-link="sponsors" class="mt-4 inline-flex items-center text-xs font-bold text-turmeric hover:underline">
+                View Vendors &amp; Slots →
+              </a>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="rounded-2xl bg-gradient-to-br from-purple-700 to-fuchsia-800 text-white p-5 shadow-md flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="text-2xl">🎁</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-turmeric text-stone-950 text-[10px] font-extrabold uppercase">Lucky Draws</span>
+                </div>
+                <h2 class="font-serif text-lg font-bold text-turmeric">Exciting Gifts &amp; Lucky Draws</h2>
+                <p class="text-xs text-purple-100 mt-1.5 leading-relaxed">
+                  Appreciation gifts for performers, kids' prizes, and community raffles for both children and adults.
+                </p>
+              </div>
+              <a href="#participate" data-route-link="participate" data-form-tab="rsvp" class="mt-4 inline-flex items-center text-xs font-bold text-amber-200 hover:underline">
+                Claim Entry Pass →
+              </a>
+            </div>
+          </div>
+
+          <!-- Full Horizontal 5-Block Timeline Card -->
+          <div class="rounded-3xl bg-white border border-amber-200 p-6 sm:p-8 shadow-sm">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-maroon">Timeline</span>
+                <h2 class="font-serif text-2xl sm:text-3xl font-extrabold text-stone-900">7-Hour Event Schedule</h2>
+              </div>
+              <span class="text-xs sm:text-sm font-semibold text-stone-500">Saturday, Jan 9, 2027 · Tomken Twin Arena</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <div class="rounded-2xl bg-amber-50 border border-amber-200 p-4 space-y-1">
+                <div class="text-[11px] font-extrabold text-amber-800">3:00 PM – 4:00 PM</div>
+                <div class="font-bold text-stone-900 text-sm">Check-In &amp; Bazaar</div>
+                <p class="text-xs text-stone-600 leading-snug">Welcome drinks, vendor booths &amp; networking wall.</p>
+              </div>
+              <div class="rounded-2xl bg-rose-50 border border-rose-200 p-4 space-y-1">
+                <div class="text-[11px] font-extrabold text-maroon">4:00 PM – 5:30 PM</div>
+                <div class="font-bold text-stone-900 text-sm">Opening &amp; Singing</div>
+                <p class="text-xs text-stone-600 leading-snug">Pongal pot ceremony &amp; kids' singing showcase.</p>
+              </div>
+              <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 space-y-1">
+                <div class="text-[11px] font-extrabold text-emerald-800">5:30 PM – 7:00 PM</div>
+                <div class="font-bold text-stone-900 text-sm">Dance &amp; Games</div>
+                <p class="text-xs text-stone-600 leading-snug">Cultural dances, practice groups &amp; family games.</p>
+              </div>
+              <div class="rounded-2xl bg-purple-50 border border-purple-200 p-4 space-y-1">
+                <div class="text-[11px] font-extrabold text-royal-purple">7:00 PM – 8:30 PM</div>
+                <div class="font-bold text-stone-900 text-sm">Dinner &amp; Networking</div>
+                <p class="text-xs text-stone-600 leading-snug">Community meal, founder talks &amp; family networking.</p>
+              </div>
+              <div class="rounded-2xl bg-sky-50 border border-sky-200 p-4 space-y-1">
+                <div class="text-[11px] font-extrabold text-sky-800">8:30 PM – 10:00 PM</div>
+                <div class="font-bold text-stone-900 text-sm">Gifts &amp; Finale</div>
+                <p class="text-xs text-stone-600 leading-snug">Appreciation gifts, lucky draws &amp; closing dance.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SUBPAGE 3: #heritage
+        ================================================= -->
+        <section id="page-heritage" class="subpage hidden space-y-6">
+          <div class="rounded-3xl bg-gradient-to-r from-sugarcane to-maroon text-white p-6 sm:p-8 shadow-lg">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-turmeric">Culture &amp; Identity</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-extrabold mt-1">Pongal &amp; Tamil Heritage</h1>
+            <p class="text-emerald-100/95 text-sm sm:text-base mt-2 max-w-2xl">
+              Honoring a centuries-old festival of gratitude, renewal, and abundance while celebrating Tamil Canadians' contributions every January.
+            </p>
+          </div>
+
+          <!-- 4 Days of Pongal -->
+          <div>
+            <h2 class="font-serif text-2xl font-bold text-maroon mb-4">The 4 Days of Pongal</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-white border border-amber-200 p-5 shadow-sm">
+                <div class="text-xs font-extrabold uppercase text-amber-700">Day 1 • Renewal</div>
+                <h3 class="font-serif text-xl font-bold text-stone-900 mt-1">🔥 Bhogi Pongal</h3>
+                <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                  A day of fresh beginnings—cleaning homes, discarding the old, and welcoming warmth, clarity, and optimism for the Tamil year ahead.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-white border border-rose-200 p-5 shadow-sm">
+                <div class="text-xs font-extrabold uppercase text-maroon">Day 2 • Harvest &amp; Gratitude</div>
+                <h3 class="font-serif text-xl font-bold text-stone-900 mt-1">☀️ Thai Pongal</h3>
+                <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                  The centerpiece festival thanking the Sun (Surya), rain, and earth as sweet rice overflows in a decorated clay pot with cries of "Pongalo Pongal!"
+                </p>
+              </div>
+              <div class="rounded-2xl bg-white border border-emerald-200 p-5 shadow-sm">
+                <div class="text-xs font-extrabold uppercase text-sugarcane">Day 3 • Honouring Nature</div>
+                <h3 class="font-serif text-xl font-bold text-stone-900 mt-1">🐄 Mattu Pongal</h3>
+                <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                  Celebrating cattle and farming companions that sustain communities, adorned with garlands, bells, and colorful turmeric paste.
+                </p>
+              </div>
+              <div class="rounded-2xl bg-white border border-purple-200 p-5 shadow-sm">
+                <div class="text-xs font-extrabold uppercase text-royal-purple">Day 4 • Togetherness</div>
+                <h3 class="font-serif text-xl font-bold text-stone-900 mt-1">🤝 Kaanum Pongal</h3>
+                <p class="text-sm text-stone-600 mt-2 leading-relaxed">
+                  A joyful day of visiting family, receiving elders' blessings, sharing meals, and strengthening community bonds across generations.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Traditions & Tamil Heritage Month in Canada -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="rounded-3xl bg-amber-50/80 border border-amber-200 p-6 space-y-3">
+              <div class="text-2xl">🌸 🎋</div>
+              <h2 class="font-serif text-xl font-bold text-maroon">Kolam &amp; Sugarcane Traditions</h2>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Vibrant rice-flour <strong>Kolam</strong> geometric patterns adorn doorways to welcome prosperity and feed small birds and ants, embodying Tamil compassion. Tall stalks of fresh <strong>sugarcane</strong> symbolize sweetness, resilience, and rising joy in the new season.
+              </p>
+            </div>
+            <div class="rounded-3xl bg-white border border-emerald-200 p-6 space-y-3 shadow-sm">
+              <div class="text-2xl">🍁</div>
+              <h2 class="font-serif text-xl font-bold text-sugarcane">Tamil Heritage Month in Canada</h2>
+              <p class="text-sm text-stone-700 leading-relaxed">
+                Recognized provincially in Ontario (2014) and federally by the Parliament of Canada (2016), every January celebrates the richness of Tamil language, history, arts, and the vital civic, social, and economic contributions of Tamil Canadians.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SUBPAGE 4: #sponsors (FULL WIDTH — sidebar hidden)
+        ================================================= -->
+        <section id="page-sponsors" class="subpage hidden space-y-6">
+          <div class="rounded-3xl bg-gradient-to-br from-maroon via-stone-900 to-royal-purple text-white p-6 sm:p-10 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <span class="text-xs font-extrabold uppercase tracking-widest text-turmeric">Partners &amp; Bazaar</span>
+              <h1 class="font-serif text-3xl sm:text-4xl font-extrabold">Sponsors &amp; Featured Vendors</h1>
+              <p class="text-amber-100/90 text-sm sm:text-base leading-relaxed">
+                Thank you to our official vendors and community partners making Pongal Get-Together 2027 possible. Explore our open sponsor and food booth opportunities below!
+              </p>
+            </div>
+            <a href="#participate" data-route-link="participate" data-form-tab="vendor" class="shrink-0 px-6 py-3.5 rounded-full bg-turmeric hover:bg-amber-300 text-maroon-dark font-extrabold text-sm shadow-lg transition text-center">
+              Become a Sponsor / Vendor →
+            </a>
+          </div>
+
+          <!-- 4-Card Full-Width Showcase -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- Sponsor 1 -->
+            <div class="rounded-3xl bg-white border-2 border-amber-300 p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-maroon text-turmeric text-[10px] font-extrabold uppercase tracking-wider mb-3">
+                  Official Vendor
+                </span>
+                <h2 class="font-serif text-2xl font-extrabold text-stone-900">JOOLZ CO.</h2>
+                <p class="text-xs font-bold text-maroon mt-1">Everyday &amp; Indian Jewellery</p>
+                <p class="text-sm text-stone-600 mt-3 leading-relaxed">
+                  Anti-tarnish everyday essentials &amp; festive statement jewels crafted to elevate every celebration.
+                </p>
+                <p class="text-xs font-semibold text-stone-500 mt-3">@thejoolzco | www.joolzco.com</p>
+              </div>
+              <a href="#participate" data-route-link="participate" data-form-tab="vendor" class="mt-5 inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-maroon font-bold text-xs transition">
+                Inquire / Connect →
+              </a>
+            </div>
+
+            <!-- Sponsor 2 -->
+            <div class="rounded-3xl bg-white border-2 border-purple-200 p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-royal-purple text-amber-200 text-[10px] font-extrabold uppercase tracking-wider mb-3">
+                  Official Vendor
+                </span>
+                <h2 class="font-serif text-2xl font-extrabold text-stone-900">Mythra Fashions</h2>
+                <p class="text-xs font-bold text-royal-purple mt-1">Festive &amp; Ethnic Wear</p>
+                <p class="text-sm text-stone-600 mt-3 leading-relaxed">
+                  Curated Tamil &amp; South Asian festive collections designed for families, celebrations, and timeless elegance.
+                </p>
+              </div>
+              <a href="#participate" data-route-link="participate" data-form-tab="vendor" class="mt-5 inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-purple-100 hover:bg-purple-200 text-royal-purple font-bold text-xs transition">
+                Inquire / Connect →
+              </a>
+            </div>
+
+            <!-- Sponsor 3 -->
+            <div class="rounded-3xl bg-amber-50/70 border-2 border-dashed border-turmeric-dark p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-turmeric text-stone-950 text-[10px] font-extrabold uppercase tracking-wider mb-3">
+                  Open Slot
+                </span>
+                <h2 class="font-serif text-2xl font-extrabold text-stone-900">Gold Sponsor</h2>
+                <p class="text-xs font-bold text-amber-800 mt-1">Premium Stage &amp; Banner Branding</p>
+                <p class="text-sm text-stone-600 mt-3 leading-relaxed">
+                  Feature your business prominently across Pongal 2027 stage signage, community announcements, and digital promotions.
+                </p>
+              </div>
+              <a href="#participate" data-route-link="participate" data-form-tab="vendor" class="mt-5 inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-maroon hover:bg-maroon-dark text-turmeric font-bold text-xs transition">
+                Claim Gold Slot →
+              </a>
+            </div>
+
+            <!-- Sponsor 4 -->
+            <div class="rounded-3xl bg-emerald-50/70 border-2 border-dashed border-sugarcane p-6 shadow-sm flex flex-col justify-between">
+              <div>
+                <span class="inline-block px-2.5 py-1 rounded-full bg-sugarcane text-white text-[10px] font-extrabold uppercase tracking-wider mb-3">
+                  Open Slot
+                </span>
+                <h2 class="font-serif text-2xl font-extrabold text-stone-900">Food &amp; Treats</h2>
+                <p class="text-xs font-bold text-sugarcane mt-1">Bazaar Culinary Spotlight</p>
+                <p class="text-sm text-stone-600 mt-3 leading-relaxed">
+                  Feature traditional Tamil snacks, homemade sweets, or festive beverages for 50+ families at Tomken Twin Arena.
+                </p>
+              </div>
+              <a href="#participate" data-route-link="participate" data-form-tab="vendor" class="mt-5 inline-flex items-center justify-center w-full py-2.5 rounded-xl bg-sugarcane hover:bg-emerald-800 text-white font-bold text-xs transition">
+                Claim Food Slot →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================
+             SUBPAGE 5: #participate (4-Tab Google Forms Hub)
+        ================================================= -->
+        <section id="page-participate" class="subpage hidden space-y-6">
+          <div class="rounded-3xl bg-gradient-to-r from-maroon to-amber-700 text-white p-6 sm:p-8 shadow-lg">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-turmeric">Get Involved</span>
+            <h1 class="font-serif text-3xl sm:text-4xl font-extrabold mt-1">Participate &amp; Register</h1>
+            <p class="text-amber-100/95 text-sm sm:text-base mt-2 max-w-2xl">
+              Select a category below to RSVP your family, register for stage performances, inquire about vendor/sponsor slots, or volunteer with Mississauga Tamil Hub.
+            </p>
+          </div>
+
+          <!-- 4-Tab Selector -->
+          <div class="bg-white rounded-3xl border border-amber-200 p-4 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap gap-2 border-b border-amber-100 pb-4">
+              <button type="button" data-form-tab-btn="rsvp" class="form-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition">
+                👨‍👩‍👧‍👦 Family RSVP
+              </button>
+              <button type="button" data-form-tab-btn="performance" class="form-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition">
+                🎤 Stage Performance
+              </button>
+              <button type="button" data-form-tab-btn="vendor" class="form-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition">
+                🛍️ Vendor / Sponsor
+              </button>
+              <button type="button" data-form-tab-btn="volunteer" class="form-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition">
+                🤝 Volunteer
+              </button>
+            </div>
+
+            <!-- Active Tab Banner + Direct Button -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-2xl bg-amber-50/80 border border-amber-200 p-4">
+              <div>
+                <h2 id="form-tab-title" class="font-serif text-xl font-bold text-maroon">Family RSVP &amp; Registration</h2>
+                <p id="form-tab-desc" class="text-xs sm:text-sm text-stone-600 mt-0.5">
+                  Reserve your family's spot for Pongal Get-Together 2027 on Saturday, January 9, 2027.
+                </p>
+              </div>
+              <a id="form-tab-link" href="https://forms.gle/ZF9p2gahZbpGy3Zk9" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-maroon hover:bg-maroon-dark text-turmeric font-extrabold text-xs sm:text-sm shadow transition">
+                Open Google Form ↗
+              </a>
+            </div>
+
+            <!-- Embedded Google Form Container -->
+            <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
+              <iframe
+                id="google-form-iframe"
+                src="https://forms.gle/ZF9p2gahZbpGy3Zk9"
+                title="Mississauga Tamil Hub Pongal 2027 Form"
+                class="w-full h-[560px] border-0"
+                loading="lazy"
+              ></iframe>
+            </div>
+
+            <p class="text-xs text-stone-500 text-center">
+              Having trouble viewing the embedded form? Use the direct link:
+              <a href="https://forms.gle/ZF9p2gahZbpGy3Zk9" target="_blank" rel="noopener noreferrer" class="font-bold text-maroon underline">
+                Open Google Form ↗
+              </a>
+            </p>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- =====================================================
+           RIGHT-HAND SIDEBAR (#right-sidebar)
+           Customized per route using flex order & visibility
+      ====================================================== -->
+      <aside id="right-sidebar" class="lg:col-span-4 xl:col-span-4 flex flex-col gap-4 lg:sticky lg:top-20">
+
+        <!-- Panel A: Vendor's Corner (#sidebar-vendors) -->
+        <div id="sidebar-vendors" class="rounded-3xl bg-white border border-amber-200/90 p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-turmeric animate-pulse"></span>
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-maroon">Vendor's Corner</h2>
+            </div>
+            <button id="toggle-vendors-btn" type="button" class="px-2.5 py-1 rounded-full bg-amber-100 hover:bg-amber-200 text-maroon text-[11px] font-bold transition">
+              Pause
+            </button>
+          </div>
+
+          <div id="vendors-viewport" class="marquee-viewport overflow-hidden max-h-[360px] rounded-2xl">
+            <div id="vendors-marquee-track" class="marquee-vertical gap-3 pb-3">
+              <!-- Populated dynamically by JS (4 vendor cards duplicated seamlessly) -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel B: Direct Instagram Embed (#sidebar-instagram) -->
+        <div id="sidebar-instagram" class="hidden rounded-3xl bg-white border border-amber-200/90 p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm">📸</span>
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-maroon">Instagram Spotlight</h2>
+            </div>
+            <a href="https://www.instagram.com/p/DhDyTf3oBgF" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-royal-purple hover:underline">
+              Open ↗
+            </a>
+          </div>
+          <div class="rounded-2xl overflow-hidden border border-stone-200 bg-stone-50">
+            <iframe
+              src="https://www.instagram.com/p/DhDyTf3oBgF/embed"
+              title="Mississauga Tamil Hub Instagram Post"
+              class="w-full h-[360px] border-0"
+              loading="lazy"
+              scrolling="no"
+            ></iframe>
+          </div>
+          <a href="https://www.instagram.com/p/DhDyTf3oBgF" target="_blank" rel="noopener noreferrer" class="w-full text-center py-2 rounded-xl bg-gradient-to-r from-maroon to-royal-purple text-turmeric font-bold text-xs shadow hover:opacity-95 transition">
+            Open on Instagram ↗
+          </a>
+        </div>
+
+        <!-- Panel C: Event Itinerary (#sidebar-itinerary) -->
+        <div id="sidebar-itinerary" class="hidden rounded-3xl bg-white border border-amber-200/90 p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-sm">🗓️</span>
+              <h2 class="text-xs font-extrabold uppercase tracking-widest text-royal-purple">EVENT ITINERARY</h2>
+            </div>
+            <button id="toggle-itinerary-btn" type="button" class="px-2.5 py-1 rounded-full bg-purple-100 hover:bg-purple-200 text-royal-purple text-[11px] font-bold transition">
+              Pause
+            </button>
+          </div>
+          <div id="itinerary-viewport" class="marquee-viewport overflow-hidden max-h-[260px] rounded-2xl">
+            <div id="itinerary-marquee-track" class="marquee-vertical-slow gap-3 pb-3">
+              <!-- Populated dynamically by JS (5 time blocks duplicated seamlessly) -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel D: Our Heritage. Our Identity. Our Canada. (#sidebar-heritage-canada) -->
+        <div id="sidebar-heritage-canada" class="hidden rounded-3xl bg-white border border-emerald-200 p-4 shadow-sm flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 class="font-serif text-base font-extrabold text-maroon leading-snug">
+                Our Heritage. Our Identity. Our Canada.
+              </h2>
+              <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">
+                Celebrating Tamil identity, language, culture and contributions to Canada.
+              </p>
+            </div>
+            <button id="toggle-heritage-btn" type="button" class="shrink-0 px-2.5 py-1 rounded-full bg-emerald-100 hover:bg-emerald-200 text-sugarcane text-[11px] font-bold transition">
+              Pause
+            </button>
+          </div>
+          <div id="heritage-viewport" class="marquee-viewport overflow-hidden max-h-[260px] rounded-2xl">
+            <div id="heritage-marquee-track" class="marquee-vertical-slow gap-3 pb-3">
+              <!-- Populated dynamically by JS (4 milestones duplicated seamlessly) -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel E: Community Highlight Card (#sidebar-community-highlight) -->
+        <div id="sidebar-community-highlight" class="rounded-3xl bg-gradient-to-br from-maroon to-royal-purple text-white p-5 shadow-md border border-turmeric/30">
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-turmeric">
+            Community Highlight
+          </div>
+          <h3 class="font-serif text-xl font-extrabold mt-1">
+            50+ Families Under One Roof!
+          </h3>
+          <p class="text-xs text-amber-100/90 mt-1.5 leading-relaxed">
+            Don't miss this wonderful networking opportunity for families, founders, and community partners.
+          </p>
+        </div>
+
+      </aside>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="bg-maroon-dark text-amber-100/85 border-t border-turmeric/30 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <div class="text-center sm:text-left">
+        <div class="font-serif font-bold text-turmeric">Mississauga Tamil Hub — Pongal Get-Together 2027</div>
+        <div class="text-[11px] text-amber-100/70 mt-0.5">
+          © 2027 Mississauga Tamil Hub (மிசிசாகா தமிழ் மையம்) • Celebrate. Connect. Collaborate.
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 font-semibold text-xs">
+        <a href="#pongal-2027" data-route-link="pongal-2027" class="hover:text-turmeric transition">Welcome</a>
+        <a href="#highlights" data-route-link="highlights" class="hover:text-turmeric transition">Highlights</a>
+        <a href="#heritage" data-route-link="heritage" class="hover:text-turmeric transition">Heritage</a>
+        <a href="#sponsors" data-route-link="sponsors" class="hover:text-turmeric transition">Sponsors</a>
+        <a href="#participate" data-route-link="participate" class="hover:text-turmeric transition">Participate</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       APPLICATION LOGIC & DATA
+  ========================================================== -->
+  <script>
+    const CONFIG = {
+      eventDateISO: '2027-01-09T15:00:00-05:00',
+      instagramUrl: 'https://www.instagram.com/p/DhDyTf3oBgF',
+      forms: {
+        rsvp: {
+          title: 'Family RSVP & Registration',
+          desc: "Reserve your family's spot for Pongal Get-Together 2027 on Saturday, January 9, 2027 at Tomken Twin Arena.",
+          url: 'https://forms.gle/ZF9p2gahZbpGy3Zk9',
+        },
+        performance: {
+          title: 'Cultural Performance Sign-Up',
+          desc: "Register kids, youth, or family groups for singing showcases, cultural dances, and guided rehearsals.",
+          url: 'https://forms.gle/ZF9p2gahZbpGy3Zk9',
+        },
+        vendor: {
+          title: 'Vendor & Sponsor Inquiry',
+          desc: "Claim a Festive Bazaar booth, Gold Sponsor spotlight, or Food & Treats slot to reach 50+ families.",
+          url: 'https://forms.gle/ZF9p2gahZbpGy3Zk9',
+        },
+        volunteer: {
+          title: 'Volunteer Sign-Up',
+          desc: "Join our welcoming event committee to help with check-in, stage coordination, games, and dinner service.",
+          url: 'https://forms.gle/ZF9p2gahZbpGy3Zk9',
+        },
+      },
+      vendors: [
+        {
+          name: 'JOOLZ CO.',
+          badge: 'Official Vendor',
+          subtitle: 'Everyday & Indian Jewellery',
+          desc: 'Anti-tarnish everyday essentials & festive statement jewels. @thejoolzco | www.joolzco.com',
+          bg: 'bg-amber-50/70 border-amber-300',
+          badgeClass: 'bg-maroon text-turmeric',
+        },
+        {
+          name: 'Mythra Fashions',
+          badge: 'Official Vendor',
+          subtitle: 'Festive & Ethnic Wear',
+          desc: 'Curated Tamil & South Asian festive collections for families.',
+          bg: 'bg-purple-50/70 border-purple-200',
+          badgeClass: 'bg-royal-purple text-amber-200',
+        },
+        {
+          name: 'Open Slot — Gold Sponsor',
+          badge: 'Open Slot',
+          subtitle: 'Stage & Banner Branding',
+          desc: 'Premium stage & banner branding across Pongal 2027.',
+          bg: 'bg-white border-dashed border-2 border-turmeric-dark',
+          badgeClass: 'bg-turmeric text-stone-950',
+        },
+        {
+          name: 'Open Slot — Food & Treats',
+          badge: 'Open Slot',
+          subtitle: 'Bazaar Culinary Spot',
+          desc: 'Feature traditional Tamil snacks, sweets, or beverages.',
+          bg: 'bg-emerald-50/60 border-dashed border-2 border-sugarcane',
+          badgeClass: 'bg-sugarcane text-white',
+        },
+      ],
+      itinerary: [
+        {
+          time: '3:00 PM – 4:00 PM',
+          title: 'Check-In & Bazaar',
+          desc: 'Welcome drinks, vendor booths & networking wall.',
+        },
+        {
+          time: '4:00 PM – 5:30 PM',
+          title: 'Opening & Singing',
+          desc: "Pongal pot ceremony & kids' singing showcase.",
+        },
+        {
+          time: '5:30 PM – 7:00 PM',
+          title: 'Dance & Games',
+          desc: 'Cultural dances, practice groups & family games.',
+        },
+        {
+          time: '7:00 PM – 8:30 PM',
+          title: 'Dinner & Networking',
+          desc: 'Community meal, founder talks & family networking.',
+        },
+        {
+          time: '8:30 PM – 10:00 PM',
+          title: 'Gifts & Finale',
+          desc: 'Appreciation gifts, lucky draws & closing dance.',
+        },
+      ],
+      heritageCanada: [
+        {
+          num: '01',
+          title: 'January – Tamil Heritage Month',
+          desc: 'Recognized by the Parliament of Canada in 2016.',
+          numClass: 'bg-maroon text-turmeric',
+        },
+        {
+          num: '02',
+          title: 'Ontario Tamil Heritage Month Act, 2014',
+          desc: 'Official provincial recognition of Tamil heritage every January.',
+          numClass: 'bg-royal-purple text-amber-200',
+        },
+        {
+          num: '03',
+          title: 'Tamil Genocide Education Week',
+          desc: 'Ontario legislation recognizes the week ending May 18.',
+          numClass: 'bg-sugarcane text-white',
+        },
+        {
+          num: '04',
+          title: 'Tamil Community Contributions',
+          desc: "Tamil Canadians contribute to Canada's cultural, social, economic and civic life.",
+          numClass: 'bg-turmeric text-stone-950',
+        },
+      ],
+    };
+
+    const VALID_ROUTES = ['pongal-2027', 'highlights', 'heritage', 'sponsors', 'participate'];
+
+    // ---------------------------------------------------------
+    // Render Marquee Lists (Duplicated for seamless looping)
+    // ---------------------------------------------------------
+    function renderMarquees() {
+      // Vendor's Corner (Right Sidebar)
+      const vendorTrack = document.getElementById('vendors-marquee-track');
+      if (vendorTrack) {
+        const cardsHtml = CONFIG.vendors.map((v) => `
+          <div class="rounded-2xl border p-3.5 ${v.bg} transition hover:shadow-sm">
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold uppercase tracking-wider ${v.badgeClass}">${v.badge}</span>
+              <a href="#participate" data-route-link="participate" data-form-tab="vendor" class="text-[10px] font-bold text-maroon hover:underline">Connect →</a>
+            </div>
+            <div class="font-serif font-bold text-stone-900 text-sm">${v.name}</div>
+            <div class="text-[11px] font-semibold text-stone-700">${v.subtitle}</div>
+            <p class="text-[11px] text-stone-600 mt-1 leading-snug">${v.desc}</p>
+          </div>
+        `).join('');
+        vendorTrack.innerHTML = cardsHtml + cardsHtml;
+      }
+
+      // Mobile Horizontal Vendor Strip
+      const mobileTrack = document.getElementById('mobile-vendor-track');
+      if (mobileTrack) {
+        const pillsHtml = CONFIG.vendors.map((v) => `
+          <a href="#sponsors" data-route-link="sponsors" class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-amber-200 bg-amber-50/70 text-[11px] font-semibold text-stone-800 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-maroon"></span>
+            <strong class="text-maroon">${v.name}</strong>
+            <span class="text-stone-500">· ${v.subtitle}</span>
+          </a>
+        `).join('');
+        mobileTrack.innerHTML = pillsHtml + pillsHtml;
+      }
+
+      // Event Itinerary Marquee
+      const itineraryTrack = document.getElementById('itinerary-marquee-track');
+      if (itineraryTrack) {
+        const itemsHtml = CONFIG.itinerary.map((item) => `
+          <div class="rounded-2xl border border-amber-200/80 bg-cream-warm p-3.5">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-maroon">${item.time}</div>
+            <div class="font-serif font-bold text-stone-900 text-sm mt-0.5">${item.title}</div>
+            <p class="text-[11px] text-stone-600 mt-0.5 leading-snug">${item.desc}</p>
+          </div>
+        `).join('');
+        itineraryTrack.innerHTML = itemsHtml + itemsHtml;
+      }
+
+      // Heritage Canada Marquee
+      const heritageTrack = document.getElementById('heritage-marquee-track');
+      if (heritageTrack) {
+        const itemsHtml = CONFIG.heritageCanada.map((item) => `
+          <div class="rounded-2xl border border-emerald-200 bg-emerald-50/40 p-3.5">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${item.numClass}">${item.num}</span>
+              <span class="font-serif font-bold text-stone-900 text-xs sm:text-sm leading-tight">${item.title}</span>
+            </div>
+            <p class="text-[11px] text-stone-600 leading-snug pl-1">${item.desc}</p>
+          </div>
+        `).join('');
+        heritageTrack.innerHTML = itemsHtml + itemsHtml;
+      }
+    }
+
+    // ---------------------------------------------------------
+    // Pause / Play Toggle Wiring
+    // ---------------------------------------------------------
+    function wirePauseToggle(btnId, viewportId) {
+      const btn = document.getElementById(btnId);
+      const viewport = document.getElementById(viewportId);
+      if (!btn || !viewport) return;
+
+      btn.addEventListener('click', () => {
+        const paused = viewport.classList.toggle('is-paused');
+        btn.textContent = paused ? 'Play' : 'Pause';
+      });
+    }
+
+    // ---------------------------------------------------------
+    // Google Forms 4-Tab Hub (#participate)
+    // ---------------------------------------------------------
+    function setFormTab(tabKey) {
+      const data = CONFIG.forms[tabKey] || CONFIG.forms.rsvp;
+      const titleEl = document.getElementById('form-tab-title');
+      const descEl = document.getElementById('form-tab-desc');
+      const linkEl = document.getElementById('form-tab-link');
+      const iframeEl = document.getElementById('google-form-iframe');
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (linkEl) linkEl.href = data.url;
+      if (iframeEl && iframeEl.src !== data.url) iframeEl.src = data.url;
+
+      document.querySelectorAll('[data-form-tab-btn]').forEach((btn) => {
+        const isActive = btn.getAttribute('data-form-tab-btn') === tabKey;
+        btn.className = isActive
+          ? 'form-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-maroon text-turmeric shadow-sm transition'
+          : 'form-tab-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-amber-50 text-stone-700 hover:bg-amber-100 border border-amber-200 transition';
+      });
+    }
+
+    // ---------------------------------------------------------
+    // Live Countdown Timer
+    // ---------------------------------------------------------
+    function updateCountdown() {
+      const target = new Date(CONFIG.eventDateISO).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, target - now);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-mins');
+      const sEl = document.getElementById('cd-secs');
+
+      if (dEl) dEl.textContent = String(days).padStart(2, '0');
+      if (hEl) hEl.textContent = String(hours).padStart(2, '0');
+      if (mEl) mEl.textContent = String(mins).padStart(2, '0');
+      if (sEl) sEl.textContent = String(secs).padStart(2, '0');
+    }
+
+    // ---------------------------------------------------------
+    // Router & Per-Route Right Sidebar Logic
+    // ---------------------------------------------------------
+    function setRoute(routeInput) {
+      const route = VALID_ROUTES.includes(routeInput) ? routeInput : 'pongal-2027';
+
+      if (window.location.hash !== `#${route}`) {
+        history.replaceState(null, '', `#${route}`);
+      }
+
+      // Show active subpage with smooth fade-in
+      document.querySelectorAll('.subpage').forEach((sec) => {
+        const isTarget = sec.id === `page-${route}`;
+        if (isTarget) {
+          sec.classList.remove('hidden');
+          sec.classList.remove('route-enter');
+          void sec.offsetWidth; // trigger reflow for animation replay
+          sec.classList.add('route-enter');
+        } else {
+          sec.classList.add('hidden');
+          sec.classList.remove('route-enter');
+        }
+      });
+
+      // Update Desktop Nav active styling
+      document.querySelectorAll('.nav-pill').forEach((link) => {
+        const active = link.getAttribute('data-nav') === route;
+        link.className = active
+          ? 'nav-pill px-3.5 py-1.5 rounded-full text-sm font-bold bg-maroon text-turmeric shadow-sm transition-all duration-200'
+          : 'nav-pill px-3.5 py-1.5 rounded-full text-sm font-semibold text-stone-700 hover:text-maroon hover:bg-amber-100/80 transition-all duration-200';
+      });
+
+      // Update Mobile Nav active styling
+      document.querySelectorAll('.mobile-nav-pill').forEach((link) => {
+        const active = link.getAttribute('data-nav') === route;
+        link.className = active
+          ? 'mobile-nav-pill block px-4 py-2 rounded-xl text-sm font-bold bg-maroon text-turmeric transition'
+          : 'mobile-nav-pill block px-4 py-2 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-100 transition';
+      });
+
+      // Sidebar & Main Grid Elements
+      const mainContent = document.getElementById('main-content');
+      const sidebar = document.getElementById('right-sidebar');
+      const vendorsPanel = document.getElementById('sidebar-vendors');
+      const vendorsViewport = document.getElementById('vendors-viewport');
+      const instagramPanel = document.getElementById('sidebar-instagram');
+      const itineraryPanel = document.getElementById('sidebar-itinerary');
+      const heritagePanel = document.getElementById('sidebar-heritage-canada');
+      const communityPanel = document.getElementById('sidebar-community-highlight');
+
+      // Hide all optional panels first
+      [vendorsPanel, instagramPanel, itineraryPanel, heritagePanel, communityPanel].forEach((el) => {
+        if (el) el.classList.add('hidden');
+      });
+
+      // Reset vendor viewport height classes
+      if (vendorsViewport) {
+        vendorsViewport.classList.remove('max-h-[240px]', 'max-h-[280px]', 'max-h-[360px]');
+      }
+
+      if (route === 'sponsors') {
+        // #sponsors: Hide entire sidebar, render main content full-width
+        if (sidebar) sidebar.classList.add('hidden');
+        if (mainContent) {
+          mainContent.classList.remove('lg:col-span-8', 'xl:col-span-8');
+          mainContent.classList.add('lg:col-span-12', 'xl:col-span-12');
+        }
+      } else {
+        // Show sidebar and restore two-column span
+        if (sidebar) sidebar.classList.remove('hidden');
+        if (mainContent) {
+          mainContent.classList.remove('lg:col-span-12', 'xl:col-span-12');
+          mainContent.classList.add('lg:col-span-8', 'xl:col-span-8');
+        }
+
+        if (route === 'pongal-2027') {
+          // Vendor's Corner (order: 1, taller max-h-[360px]) + Direct Instagram Embed (order: 2)
+          if (vendorsPanel) {
+            vendorsPanel.classList.remove('hidden');
+            vendorsPanel.style.order = '1';
+          }
+          if (vendorsViewport) vendorsViewport.classList.add('max-h-[360px]');
+          if (instagramPanel) {
+            instagramPanel.classList.remove('hidden');
+            instagramPanel.style.order = '2';
+          }
+        } else if (route === 'highlights') {
+          // Event Itinerary (order: 1) + Vendor's Corner (order: 2, max-h-[240px]) + Community Highlight (order: 3)
+          if (itineraryPanel) {
+            itineraryPanel.classList.remove('hidden');
+            itineraryPanel.style.order = '1';
+          }
+          if (vendorsPanel) {
+            vendorsPanel.classList.remove('hidden');
+            vendorsPanel.style.order = '2';
+          }
+          if (vendorsViewport) vendorsViewport.classList.add('max-h-[240px]');
+          if (communityPanel) {
+            communityPanel.classList.remove('hidden');
+            communityPanel.style.order = '3';
+          }
+        } else if (route === 'heritage') {
+          // Our Heritage. Our Identity. Our Canada. (order: 1) + Vendor's Corner (order: 2, max-h-[240px]) + Community Highlight (order: 3)
+          if (heritagePanel) {
+            heritagePanel.classList.remove('hidden');
+            heritagePanel.style.order = '1';
+          }
+          if (vendorsPanel) {
+            vendorsPanel.classList.remove('hidden');
+            vendorsPanel.style.order = '2';
+          }
+          if (vendorsViewport) vendorsViewport.classList.add('max-h-[240px]');
+          if (communityPanel) {
+            communityPanel.classList.remove('hidden');
+            communityPanel.style.order = '3';
+          }
+        } else if (route === 'participate') {
+          // Vendor's Corner (order: 1, max-h-[280px]) + Community Highlight (order: 2)
+          if (vendorsPanel) {
+            vendorsPanel.classList.remove('hidden');
+            vendorsPanel.style.order = '1';
+          }
+          if (vendorsViewport) vendorsViewport.classList.add('max-h-[280px]');
+          if (communityPanel) {
+            communityPanel.classList.remove('hidden');
+            communityPanel.style.order = '2';
+          }
+        }
+      }
+
+      // Close mobile menu after navigation
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenu) mobileMenu.classList.add('hidden');
+    }
+
+    // ---------------------------------------------------------
+    // Event Listeners & Initialization
+    // ---------------------------------------------------------
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMarquees();
+      wirePauseToggle('toggle-vendors-btn', 'vendors-viewport');
+      wirePauseToggle('toggle-itinerary-btn', 'itinerary-viewport');
+      wirePauseToggle('toggle-heritage-btn', 'heritage-viewport');
+
+      // Mobile menu button
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      if (mobileMenuBtn && mobileMenu) {
+        mobileMenuBtn.addEventListener('click', () => {
+          mobileMenu.classList.toggle('hidden');
+        });
+      }
+
+      // Navigation clicks & deep form-tab links
+      document.addEventListener('click', (e) => {
+        const formTabBtn = e.target.closest('[data-form-tab-btn]');
+        if (formTabBtn) {
+          setFormTab(formTabBtn.getAttribute('data-form-tab-btn'));
+          return;
+        }
+
+        const routeTrigger = e.target.closest('[data-nav], [data-route-link]');
+        if (routeTrigger) {
+          e.preventDefault();
+          const targetRoute = routeTrigger.getAttribute('data-nav') || routeTrigger.getAttribute('data-route-link');
+          const desiredFormTab = routeTrigger.getAttribute('data-form-tab');
+          if (desiredFormTab) setFormTab(desiredFormTab);
+          setRoute(targetRoute);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+
+      // Hash change support (browser back/forward)
+      window.addEventListener('hashchange', () => {
+        const hashRoute = window.location.hash.replace('#', '').trim();
+        setRoute(hashRoute || 'pongal-2027');
+      });
+
+      // Initialize default form tab, countdown, and initial route
+      setFormTab('rsvp');
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      const initialHash = window.location.hash.replace('#', '').trim();
+      setRoute(initialHash || 'pongal-2027');
+    });
+  </script>
+</body>
+</html>
